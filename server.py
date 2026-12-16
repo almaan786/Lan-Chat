@@ -13,4 +13,9 @@ conn, addr = server.accept()
 
 print("Connected by:", addr)
 
+data = conn.recv(1024)
 
+print("Received:", data.decode())
+
+conn.close()
+server.close()
