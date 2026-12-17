@@ -3,16 +3,15 @@ import socket
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-client.connect(("127.0.0.1", 5000))
+client.connect(("192.168.1.100", 5000))
 
 print("Connected to server!")
 
-message = "Hello from client!"
+while True:
+    message = input("You: ")
 
-client.sendall(message.encode())
+    client.sendall(message.encode())
 
-data = client.recv(1024)
+    data = client.recv(1024)
 
-print("Server:", data.decode())
-
-client.close()
+    print("Server:", data.decode())

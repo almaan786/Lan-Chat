@@ -13,13 +13,11 @@ conn, addr = server.accept()
 
 print("Connected by:", addr)
 
-data = conn.recv(1024)
+while True:
+    data = conn.recv(1024)
 
-print("Received:", data.decode())
+    print("Client:", data.decode())
 
-reply = "Hello from server!"
+    reply = input("You: ")
 
-conn.sendall(reply.encode())
-
-conn.close()
-server.close()
+    conn.sendall(reply.encode())
