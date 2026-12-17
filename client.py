@@ -11,4 +11,8 @@ message = "Hello from client!"
 
 client.sendall(message.encode())
 
+data = client.recv(1024)
+
+print("Server:", data.decode())
+
 client.close()

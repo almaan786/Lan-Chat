@@ -17,5 +17,9 @@ data = conn.recv(1024)
 
 print("Received:", data.decode())
 
+reply = "Hello from server!"
+
+conn.sendall(reply.encode())
+
 conn.close()
 server.close()
